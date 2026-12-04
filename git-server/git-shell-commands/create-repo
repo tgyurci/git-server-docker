@@ -1,0 +1,26 @@
+#!/bin/sh
+
+set -eu
+
+err() {
+	echo "create-repo:" "$@" >&2
+	exit 1
+}
+
+[ "$#" == "1" ] || err "Usage: crete-repo repo-name"
+
+repo_path="$1"
+
+case "$repo_path" in
+	/*) err "Repo name must not start with /" ;;
+	*/) err "Repo name must not end with /" ;;
+	*//*) err "Repo cannot contain two consecutive /" ;;
+	../*|*/..|*/../*) err "Repo name cannot contain .. next to a slash" ;;
+	./*|*/.|*/./*) err "Repo name cannot contain . next to a slash" ;;
+esac
+
+repo_basedir="$(dirname "$repo_path")"
+
+mkdir -p -- "/git/$repo_basedir"
+
+git init --bare --template="" --initial-branch=main "/git/${repo_path}.git"

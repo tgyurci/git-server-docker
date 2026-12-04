@@ -1,0 +1,8 @@
+root:x:0:root
+tty:x:5:
+wheel:x:10:root
+sshd:x:22:
+nogroup:x:65533:
+nobody:x:65534:
+git:x:1000:
+rsync:x:1001:
